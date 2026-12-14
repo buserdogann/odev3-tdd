@@ -10,6 +10,7 @@ import unittest
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -39,5 +40,10 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         if hasattr(self, "browser"):
             self.browser.quit()
 
-    # TODO: S1 için ilk test metodunuzu ekleyiniz; sonra akışları genişletiniz.
-    # self.browser, self.wait ve self.base_url hazırlıkta tanımlanır.
+    def test_s1_initial_page(self):
+        self.browser.get(self.base_url)
+        self.assertEqual(self.browser.find_element(By.TAG_NAME, "h1").text, "Öğrenci Sorgulama")
+        self.browser.find_element(By.ID, "student-no")
+        self.browser.find_element(By.ID, "search-button")
+        self.assertEqual(self.browser.find_element(By.ID, "search-message").text, "Öğrenci numarası giriniz.")
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
