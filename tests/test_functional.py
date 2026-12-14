@@ -11,6 +11,7 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -48,7 +49,6 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(self.browser.find_element(By.ID, "search-message").text, "Öğrenci numarası giriniz.")
         self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
 
-
     def test_s2_search_shows_ada_deniz(self):
         self.browser.get(self.base_url)
         self.browser.find_element(By.ID, "student-no").send_keys("20260001")
@@ -65,4 +65,30 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.wait.until(
             lambda b: b.find_element(By.ID, "search-message").text == "Öğrenci bulunamadı."
         )
-        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])    
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
+
+    def test_s7_consecutive_searches(self):
+        self.browser.get(self.base_url)
+
+        def search(student_no):
+            box = self.browser.find_element(By.ID, "student-no")
+            box.clear()
+            box.send_keys(student_no)
+            button = self.browser.find_element(By.ID, "search-button")
+            button.click()
+            self.wait.until(EC.staleness_of(button))
+            self.wait.until(EC.presence_of_element_located((By.ID, "search-message")))
+
+        def text(element_id):
+            return self.browser.find_element(By.ID, element_id).text
+
+        search("20260001")
+        self.assertEqual(text("result-full-name"), "Ada Deniz")
+
+        search("20260002")
+        self.assertEqual(text("result-full-name"), "Ege Kaya")
+        self.assertNotIn("Ada Deniz", self.browser.page_source)
+
+        search("99999999")
+        self.assertEqual(text("search-message"), "Öğrenci bulunamadı.")
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
