@@ -40,3 +40,11 @@ def test_s3_shows_ege_kaya(client):
     html = client.get("/", {"student_no": "20260002"}).content.decode("utf-8")
     assert 'id="result-student-no">20260002<' in html
     assert 'id="result-full-name">Ege Kaya<' in html
+
+def test_s4_unknown_number_shows_not_found(client):
+    response = client.get("/", {"student_no": "99999999"})
+    html = response.content.decode("utf-8")
+
+    assert response.status_code == 200
+    assert "Öğrenci bulunamadı." in html
+    assert 'id="student-result"' not in html    
