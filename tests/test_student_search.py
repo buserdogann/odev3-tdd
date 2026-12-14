@@ -12,3 +12,6 @@ def test_s2_finds_ada_deniz():
 
 def test_s3_finds_ege_kaya():
     assert find_student(STUDENTS, "20260002") == {"student_no": "20260002", "full_name": "Ege Kaya"}
+
+def test_s4_unknown_number_returns_none():
+    assert find_student(STUDENTS, "99999999") is None    
