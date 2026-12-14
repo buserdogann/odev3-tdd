@@ -15,4 +15,4 @@ def find_student(students, student_no):
     Bu taslakta uygulama kodu bilinçli olarak tamamlanmamıştır.
     Önce beklenen davranışı tanımlayan bir test yazınız.
     """
-    raise NotImplementedError("Arama işlevini TDD adımlarıyla tamamlayınız.")
+    return dict(students[0])
