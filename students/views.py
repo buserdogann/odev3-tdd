@@ -7,5 +7,10 @@ from student_search import find_student
 def search(request):
     student_no = request.GET.get("student_no", "")
     student = find_student(STUDENTS, student_no) if student_no else None
-    message = "Öğrenci bulundu." if student else "Öğrenci numarası giriniz."
+    if not student_no:
+        message = "Öğrenci numarası giriniz."
+    elif student:
+        message = "Öğrenci bulundu."
+    else:
+        message = "Öğrenci bulunamadı."
     return render(request, "students/search.html", {"student": student, "message": message})
