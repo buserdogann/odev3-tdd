@@ -15,4 +15,7 @@ def find_student(students, student_no):
     Bu taslakta uygulama kodu bilinçli olarak tamamlanmamıştır.
     Önce beklenen davranışı tanımlayan bir test yazınız.
     """
-    return dict(students[0])
+    for student in students:
+        if student["student_no"] == student_no:
+            return dict(student)
+    return None
