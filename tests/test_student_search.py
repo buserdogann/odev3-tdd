@@ -4,6 +4,7 @@
 dosyasındaki uygulamayı geliştiriniz. Bu dosyada henüz test yoktur.
 """
 import pytest
+import copy
 
 from student_data import STUDENTS
 from student_search import find_student
@@ -24,3 +25,24 @@ def test_s5_partial_number_does_not_match(partial):
     assert find_student(STUDENTS, partial) is None
 def test_s6_empty_query_returns_none():
     assert find_student(STUDENTS, "") is None
+
+
+
+def test_s8_queries_do_not_change_source():
+    students = copy.deepcopy(STUDENTS)
+    before = copy.deepcopy(students)
+    for student_no in ["20260001", "20260002", "99999999", "", "2026"]:
+        find_student(students, student_no)
+    assert students == before
+
+
+def test_s8_same_query_same_result():
+    assert find_student(STUDENTS, "20260003") == find_student(STUDENTS, "20260003")
+
+
+def test_s8_modifying_result_does_not_change_source():
+    students = copy.deepcopy(STUDENTS)
+    before = copy.deepcopy(students)
+    result = find_student(students, "20260001")
+    result["full_name"] = "Değişti"
+    assert students == before
