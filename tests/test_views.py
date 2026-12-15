@@ -55,3 +55,22 @@ def test_s6_empty_query_shows_prompt(client):
     assert "Öğrenci numarası giriniz." in html
     assert "Öğrenci bulunamadı." not in html
     assert 'id="student-result"' not in html
+
+
+
+
+def test_e1_trims_spaces(client):
+    response = client.get("/", {"student_no": " 20260001 "})
+    html = response.content.decode()
+    assert response.status_code == 200
+    assert 'id="student-result"' in html
+    assert "Ada Deniz" in html
+
+
+def test_e1_only_spaces_is_empty_query(client):
+    response = client.get("/", {"student_no": "   "})
+    html = response.content.decode()
+    assert response.status_code == 200
+    assert "Öğrenci numarası giriniz." in html
+    assert "Öğrenci bulunamadı." not in html
+    assert 'id="student-result"' not in html
