@@ -63,7 +63,7 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.browser.find_element(By.ID, "student-no").send_keys("99999999")
         self.browser.find_element(By.ID, "search-button").click()
         self.wait.until(
-            lambda b: b.find_element(By.ID, "search-message").text == "Öğrenci bulunamadı."
+            EC.text_to_be_present_in_element((By.ID, "search-message"), "Öğrenci bulunamadı.")
         )
         self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
 
