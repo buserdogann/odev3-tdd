@@ -22,3 +22,5 @@ def test_s4_unknown_number_returns_none():
 @pytest.mark.parametrize("partial", ["2026", "0001", "2026000"])
 def test_s5_partial_number_does_not_match(partial):
     assert find_student(STUDENTS, partial) is None
+def test_s6_empty_query_returns_none():
+    assert find_student(STUDENTS, "") is None

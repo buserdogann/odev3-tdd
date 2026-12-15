@@ -48,3 +48,10 @@ def test_s4_unknown_number_shows_not_found(client):
     assert response.status_code == 200
     assert "Öğrenci bulunamadı." in html
     assert 'id="student-result"' not in html    
+def test_s6_empty_query_shows_prompt(client):
+    response = client.get("/", {"student_no": ""})
+    html = response.content.decode()
+    assert response.status_code == 200
+    assert "Öğrenci numarası giriniz." in html
+    assert "Öğrenci bulunamadı." not in html
+    assert 'id="student-result"' not in html
